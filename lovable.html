@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Product Gallery</title>
+
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #111;
+    --card-bg: #f3f3f3;
+    --card-shadow: rgba(0, 0, 0, 0.1);
+    --btn-bg: #111;
+    --btn-text: #fff;
+  }
+
+  body.dark {
+    --bg: #111;
+    --text: #ffffff;
+    --card-bg: #1e1e1e;
+    --card-shadow: rgba(255, 255, 255, 0.15);
+    --btn-bg: #fff;
+    --btn-text: #111;
+  }
+
+  body {
+    margin: 0;
+    padding: 40px;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  .toggle-btn {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    margin-bottom: 30px;
+    transition: 0.3s;
+  }
+
+  .toggle-btn:hover {
+    opacity: 0.8;
+  }
+
+  .gallery {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .card {
+    width: 260px;
+    background: var(--card-bg);
+    box-shadow: 0 4px 12px var(--card-shadow);
+    border-radius: 12px;
+    overflow: hidden;
+    padding-bottom: 20px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.9s ease forwards;
+  }
+
+  .card:nth-child(2) { animation-delay: 0.2s; }
+  .card:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .card:hover img {
+    transform: scale(1.05);
+  }
+
+  .card h3 {
+    margin: 15px 0 5px;
+  }
+
+  .card p {
+    opacity: 0.8;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+
+<button class="toggle-btn" onclick="toggleTheme()">Toggle Theme</button>
+
+<div class="gallery">
+  <div class="card">
+    <img src="https://source.unsplash.com/random/300x200?tech" alt="Product">
+    <h3>Smart Gadget</h3>
+    <p>Sleek and modern device.</p>
+  </div>
+
+  <div class="card">
+    <img src="https://source.unsplash.com/random/301x200?electronics" alt="Product">
+    <h3>Wireless Headset</h3>
+    <p>Crystal clear sound.</p>
+  </div>
+
+  <div class="card">
+    <img src="https://source.unsplash.com/random/302x200?device" alt="Product">
+    <h3>Portable Speaker</h3>
+    <p>Deep bass, rich audio.</p>
+  </div>
+</div>
+
+<script>
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
